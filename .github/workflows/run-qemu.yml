@@ -1,0 +1,52 @@
+name: AerosOS CI and Boot Test
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch: # Allows manual trigger
+
+jobs:
+  run-kernel:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v4
+
+    - name: Install QEMU
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y qemu-system-arm
+      
+    - name: Install Rust Nightly
+      uses: dtolnay/rust-toolchain@nightly
+      with:
+        toolchain: nightly-2024-03-01
+        targets: aarch64-unknown-none
+        components: rust-src, llvm-tools-preview, rustc-dev
+
+    - name: Build Kernel
+      working-directory: ./aeros
+      run: cargo build
+
+    - name: Boot AerosOS in QEMU (10 second test run)
+      working-directory: ./aeros
+      run: |
+        # We run QEMU in the background, give it 10 seconds to boot and print output, then kill it.
+        # This prevents the GitHub action from running forever since our scheduler is an infinite loop.
+        qemu-system-aarch64 \
+          -machine virt \
+          -cpu cortex-a57 \
+          -m 256M \
+          -nographic \
+          -kernel target/aarch64-unknown-none/debug/kernel > boot_output.log 2>&1 &
+        
+        QEMU_PID=$!
+        sleep 10
+        kill $QEMU_PID || true
+        
+        echo "============== AEROS OS BOOT OUTPUT =============="
+        cat boot_output.log
+        echo "=================================================="

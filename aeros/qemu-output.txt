@@ -1,0 +1,8 @@
+qemu-system-aarch64 \
+		-machine virt \
+		-cpu cortex-a57 \
+		-m 256M \
+		-nographic \
+		-kernel target/aarch64-unknown-none/debug/kernel
+make: qemu-system-aarch64: No such file or directory
+make: *** [run] Error 1

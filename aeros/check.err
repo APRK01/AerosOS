@@ -1,0 +1,210 @@
+    Checking kernel v0.1.0 (/Users/advaithpraveen/Documents/AerosOS/aeros/kernel)
+error: expected identifier, found keyword `unsafe`
+  --> kernel/src/main.rs:10:3
+   |
+10 | #[unsafe(no_mangle)]
+   |   ^^^^^^ expected identifier, found keyword
+   |
+help: escape `unsafe` to use it as an identifier
+   |
+10 | #[r#unsafe(no_mangle)]
+   |   ++
+
+error: expected identifier, found keyword `unsafe`
+ --> kernel/src/arch/aarch64/boot.rs:7:3
+  |
+7 | #[unsafe(link_section = ".requests")]
+  |   ^^^^^^ expected identifier, found keyword
+  |
+help: escape `unsafe` to use it as an identifier
+  |
+7 | #[r#unsafe(link_section = ".requests")]
+  |   ++
+
+error: expected identifier, found keyword `unsafe`
+  --> kernel/src/arch/aarch64/boot.rs:11:3
+   |
+11 | #[unsafe(link_section = ".requests")]
+   |   ^^^^^^ expected identifier, found keyword
+   |
+help: escape `unsafe` to use it as an identifier
+   |
+11 | #[r#unsafe(link_section = ".requests")]
+   |   ++
+
+error: expected identifier, found keyword `unsafe`
+  --> kernel/src/arch/aarch64/boot.rs:15:3
+   |
+15 | #[unsafe(link_section = ".requests")]
+   |   ^^^^^^ expected identifier, found keyword
+   |
+help: escape `unsafe` to use it as an identifier
+   |
+15 | #[r#unsafe(link_section = ".requests")]
+   |   ++
+
+error: expected identifier, found keyword `unsafe`
+  --> kernel/src/arch/aarch64/exceptions.rs:49:3
+   |
+49 | #[unsafe(no_mangle)]
+   |   ^^^^^^ expected identifier, found keyword
+   |
+help: escape `unsafe` to use it as an identifier
+   |
+49 | #[r#unsafe(no_mangle)]
+   |   ++
+
+error: expected identifier, found keyword `unsafe`
+  --> kernel/src/arch/aarch64/exceptions.rs:54:3
+   |
+54 | #[unsafe(no_mangle)]
+   |   ^^^^^^ expected identifier, found keyword
+   |
+help: escape `unsafe` to use it as an identifier
+   |
+54 | #[r#unsafe(no_mangle)]
+   |   ++
+
+error: expected identifier, found keyword `unsafe`
+  --> kernel/src/arch/aarch64/exceptions.rs:59:3
+   |
+59 | #[unsafe(no_mangle)]
+   |   ^^^^^^ expected identifier, found keyword
+   |
+help: escape `unsafe` to use it as an identifier
+   |
+59 | #[r#unsafe(no_mangle)]
+   |   ++
+
+error: expected identifier, found keyword `unsafe`
+  --> kernel/src/arch/aarch64/exceptions.rs:64:3
+   |
+64 | #[unsafe(no_mangle)]
+   |   ^^^^^^ expected identifier, found keyword
+   |
+help: escape `unsafe` to use it as an identifier
+   |
+64 | #[r#unsafe(no_mangle)]
+   |   ++
+
+error: expected identifier, found keyword `unsafe`
+  --> kernel/src/scheduler/task.rs:51:3
+   |
+51 | #[unsafe(no_mangle)]
+   |   ^^^^^^ expected identifier, found keyword
+   |
+help: escape `unsafe` to use it as an identifier
+   |
+51 | #[r#unsafe(no_mangle)]
+   |   ++
+
+error[E0433]: failed to resolve: use of undeclared crate or module `lazy_static`
+  --> kernel/src/scheduler/mod.rs:11:1
+   |
+11 | lazy_static::lazy_static! {
+   | ^^^^^^^^^^^ use of undeclared crate or module `lazy_static`
+
+error: cannot find attribute `r#unsafe` in this scope
+ --> kernel/src/arch/aarch64/boot.rs:7:3
+  |
+7 | #[unsafe(link_section = ".requests")]
+  |   ^^^^^^
+
+error: cannot find attribute `r#unsafe` in this scope
+  --> kernel/src/arch/aarch64/boot.rs:11:3
+   |
+11 | #[unsafe(link_section = ".requests")]
+   |   ^^^^^^
+
+error: cannot find attribute `r#unsafe` in this scope
+  --> kernel/src/arch/aarch64/boot.rs:15:3
+   |
+15 | #[unsafe(link_section = ".requests")]
+   |   ^^^^^^
+
+error: cannot find attribute `r#unsafe` in this scope
+  --> kernel/src/arch/aarch64/exceptions.rs:49:3
+   |
+49 | #[unsafe(no_mangle)]
+   |   ^^^^^^
+
+error: cannot find attribute `r#unsafe` in this scope
+  --> kernel/src/arch/aarch64/exceptions.rs:54:3
+   |
+54 | #[unsafe(no_mangle)]
+   |   ^^^^^^
+
+error: cannot find attribute `r#unsafe` in this scope
+  --> kernel/src/arch/aarch64/exceptions.rs:59:3
+   |
+59 | #[unsafe(no_mangle)]
+   |   ^^^^^^
+
+error: cannot find attribute `r#unsafe` in this scope
+  --> kernel/src/arch/aarch64/exceptions.rs:64:3
+   |
+64 | #[unsafe(no_mangle)]
+   |   ^^^^^^
+
+error: cannot find attribute `r#unsafe` in this scope
+  --> kernel/src/scheduler/task.rs:51:3
+   |
+51 | #[unsafe(no_mangle)]
+   |   ^^^^^^
+
+error: cannot find attribute `r#unsafe` in this scope
+  --> kernel/src/main.rs:10:3
+   |
+10 | #[unsafe(no_mangle)]
+   |   ^^^^^^
+
+error[E0425]: cannot find value `SCHEDULER` in this scope
+  --> kernel/src/scheduler/mod.rs:30:21
+   |
+30 |     let mut sched = SCHEDULER.lock();
+   |                     ^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find value `SCHEDULER` in this scope
+  --> kernel/src/scheduler/mod.rs:47:25
+   |
+47 |         let mut sched = SCHEDULER.lock();
+   |                         ^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find value `SCHEDULER` in this scope
+  --> kernel/src/scheduler/mod.rs:90:21
+   |
+90 |     let mut sched = SCHEDULER.lock();
+   |                     ^^^^^^^^^ not found in this scope
+
+warning: unused import: `spin::Mutex`
+ --> kernel/src/scheduler/mod.rs:7:5
+  |
+7 | use spin::Mutex;
+  |     ^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` on by default
+
+error[E0658]: use of unstable library feature 'panic_info_message'
+  --> kernel/src/panic.rs:13:34
+   |
+13 |     println!("Message: {}", info.message());
+   |                                  ^^^^^^^
+   |
+   = note: see issue #66745 <https://github.com/rust-lang/rust/issues/66745> for more information
+   = help: add `#![feature(panic_info_message)]` to the crate attributes to enable
+   = note: this compiler was built on 2024-02-29; consider upgrading it if it is out of date
+
+error[E0277]: `Option<&Arguments<'_>>` doesn't implement `Display`
+  --> kernel/src/panic.rs:13:29
+   |
+13 |     println!("Message: {}", info.message());
+   |                             ^^^^^^^^^^^^^^ `Option<&Arguments<'_>>` cannot be formatted with the default formatter
+   |
+   = help: the trait `Display` is not implemented for `Option<&Arguments<'_>>`
+   = note: in format strings you may be able to use `{:?}` (or {:#?} for pretty-print) instead
+   = note: this error originates in the macro `format_args` which comes from the expansion of the macro `println` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+Some errors have detailed explanations: E0277, E0425, E0433, E0658.
+For more information about an error, try `rustc --explain E0277`.
+warning: `kernel` (bin "kernel") generated 1 warning
+error: could not compile `kernel` (bin "kernel") due to 24 previous errors; 1 warning emitted

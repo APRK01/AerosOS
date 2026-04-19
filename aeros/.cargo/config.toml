@@ -1,0 +1,10 @@
+[build]
+target = "aarch64-unknown-none"
+
+[target.aarch64-unknown-none]
+rustflags = [
+    "-C", "link-arg=-Tkernel/kernel.ld",
+    "-C", "target-cpu=cortex-a57",
+    "-C", "code-model=large",
+    "-C", "relocation-model=static",
+]

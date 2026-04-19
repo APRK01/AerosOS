@@ -1,0 +1,6 @@
+/target
+**/*.rs.bk
+*.swp
+boot_output.log
+qemu-output.txt
+check.err

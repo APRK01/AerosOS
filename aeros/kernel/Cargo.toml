@@ -1,0 +1,10 @@
+[package]
+name = "kernel"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+limine = "0.5"
+spin = "0.9" # for spinlocks
+lazy_static = { version = "1.4", features = ["spin_no_std"] }
+linked_list_allocator = "0.10" # for basic heap
